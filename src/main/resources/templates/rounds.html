@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Rounds | QuizMaster</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #172554;
+            font-size: 32px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .progress-info {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .progress-info h3 {
+            color: #172554;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 500px;
+            margin: 15px auto;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .round-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .round-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .round-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .round-card h3 {
+            color: #172554;
+            margin-top: 0;
+        }
+
+        .round-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .round-card a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .round-card a:hover {
+            background: #1d4ed8;
+        }
+
+        .locked {
+            opacity: 0.65;
+            background: #e2e8f0;
+        }
+
+        .locked-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #94a3b8;
+            color: white;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .round-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 22px;
+            background: #172554;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-button:hover {
+            background: #1e40af;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 850px) {
+            .round-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .round-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .round-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h2>QuizMaster</h2>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/categories}">Categories</a>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/history}">History</a>
+
+        <form th:action="@{/logout}" method="post"
+              style="display:inline;">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit">Logout</button>
+
+        </form>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <!-- Page Heading -->
+
+    <div class="heading">
+
+        <h1 th:text="${language} + ' Programming Rounds'">
+            Programming Rounds
+        </h1>
+
+        <p>
+            Complete each round to unlock the next challenge.
+            Improve your programming skills step by step!
+        </p>
+
+    </div>
+
+    <!-- Error Message -->
+
+    <div th:if="${error}"
+         class="error-message"
+         th:text="${error}">
+        Error message
+    </div>
+
+    <!-- Progress Information -->
+
+    <div class="progress-info">
+
+        <h3>Your Learning Progress</h3>
+
+        <p>
+            Available rounds:
+            <strong th:text="${highestUnlockedRound}">1</strong>
+            / 20
+        </p>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+                 th:style="'width:' + (${highestUnlockedRound} * 5) + '%'">
+            </div>
+
+        </div>
+
+        <p>
+            Score at least <strong>4 out of 5</strong>
+            to unlock the next round.
+        </p>
+
+    </div>
+
+    <!-- Round Cards -->
+
+    <div class="round-grid">
+
+        <div th:each="round : ${rounds}"
+             class="round-card"
+             th:classappend="${round > highestUnlockedRound} ? ' locked' : ''">
+
+            <div class="round-number"
+                 th:text="${round}">
+                1
+            </div>
+
+            <h3 th:text="'Round ' + ${round}">
+                Round 1
+            </h3>
+
+            <!-- Difficulty Levels -->
+
+            <p th:if="${round >= 1 and round <= 5}">
+                Beginner Level
+            </p>
+
+            <p th:if="${round >= 6 and round <= 10}">
+                Intermediate Level
+            </p>
+
+            <p th:if="${round >= 11 and round <= 15}">
+                Advanced Level
+            </p>
+
+            <p th:if="${round >= 16 and round <= 20}">
+                Expert Level
+            </p>
+
+            <p>5 Questions</p>
+
+            <!-- Unlocked Round -->
+
+            <a th:if="${round <= highestUnlockedRound}"
+               th:href="@{/quiz/{category}(category=${category},round=${round})}">
+                Start Round
+            </a>
+
+            <!-- Locked Round -->
+
+            <span th:if="${round > highestUnlockedRound}"
+                  class="locked-button">
+                🔒 Locked
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+
+    <div style="text-align:center;">
+
+        <a th:href="@{/categories}" class="back-button">
+            Back to Categories
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 QuizMaster | Learn. Practice. Improve.
+</footer>
+
+</body>
+</html>

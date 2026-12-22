@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Quiz - QuizMaster</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .quiz-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f5f7ff;
+            border-radius: 8px;
+        }
+        .question label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>QuizMaster</h2>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/categories}">Categories</a>
+    <a th:href="@{/history}">History</a>
+    <a th:href="@{/dashboard}">Dashboard</a>
+</nav>
+
+<div class="quiz-container">
+
+    <h1>C Programming Quiz</h1>
+    <p>Test your C programming knowledge!</p>
+
+    <form th:action="@{/submit-c-quiz}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <div class="question">
+            <h3>1. Who developed the C programming language?</h3>
+            <label><input type="radio" name="q1" value="A" required> A. James Gosling</label>
+            <label><input type="radio" name="q1" value="B"> B. Dennis Ritchie</label>
+            <label><input type="radio" name="q1" value="C"> C. Bjarne Stroustrup</label>
+            <label><input type="radio" name="q1" value="D"> D. Guido van Rossum</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Which symbol ends a statement in C?</h3>
+            <label><input type="radio" name="q2" value="A" required> A. :</label>
+            <label><input type="radio" name="q2" value="B"> B. .</label>
+            <label><input type="radio" name="q2" value="C"> C. ;</label>
+            <label><input type="radio" name="q2" value="D"> D. ,</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which function is the entry point of a C program?</h3>
+            <label><input type="radio" name="q3" value="A" required> A. start()</label>
+            <label><input type="radio" name="q3" value="B"> B. run()</label>
+            <label><input type="radio" name="q3" value="C"> C. main()</label>
+            <label><input type="radio" name="q3" value="D"> D. execute()</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Which header file is needed for printf()?</h3>
+            <label><input type="radio" name="q4" value="A" required> A. stdlib.h</label>
+            <label><input type="radio" name="q4" value="B"> B. string.h</label>
+            <label><input type="radio" name="q4" value="C"> C. math.h</label>
+            <label><input type="radio" name="q4" value="D"> D. stdio.h</label>
+        </div>
+
+        <div class="question">
+            <h3>5. Which operator is used to get the address of a variable?</h3>
+            <label><input type="radio" name="q5" value="A" required> A. *</label>
+            <label><input type="radio" name="q5" value="B"> B. %</label>
+            <label><input type="radio" name="q5" value="C"> C. &amp;</label>
+            <label><input type="radio" name="q5" value="D"> D. #</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

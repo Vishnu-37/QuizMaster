@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz - QuizMaster</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .quiz-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f5f7ff;
+            border-radius: 8px;
+        }
+        .question label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>QuizMaster</h2>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/categories}">Categories</a>
+    <a th:href="@{/history}">History</a>
+    <a th:href="@{/dashboard}">Dashboard</a>
+</nav>
+
+<div class="quiz-container">
+
+    <h1>Python Programming Quiz</h1>
+    <p>Test your Python programming knowledge!</p>
+
+    <form th:action="@{/submit-python-quiz}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <div class="question">
+            <h3>1. Which keyword is used to define a function in Python?</h3>
+            <label><input type="radio" name="q1" value="A" required> A. function</label>
+            <label><input type="radio" name="q1" value="B"> B. def</label>
+            <label><input type="radio" name="q1" value="C"> C. fun</label>
+            <label><input type="radio" name="q1" value="D"> D. define</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Which symbol is used for comments in Python?</h3>
+            <label><input type="radio" name="q2" value="A" required> A. //</label>
+            <label><input type="radio" name="q2" value="B"> B. /* */</label>
+            <label><input type="radio" name="q2" value="C"> C. #</label>
+            <label><input type="radio" name="q2" value="D"> D. --</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which data type stores multiple values in an ordered collection?</h3>
+            <label><input type="radio" name="q3" value="A" required> A. int</label>
+            <label><input type="radio" name="q3" value="B"> B. bool</label>
+            <label><input type="radio" name="q3" value="C"> C. list</label>
+            <label><input type="radio" name="q3" value="D"> D. float</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Which function is used to display output in Python?</h3>
+            <label><input type="radio" name="q4" value="A" required> A. display()</label>
+            <label><input type="radio" name="q4" value="B"> B. show()</label>
+            <label><input type="radio" name="q4" value="C"> C. output()</label>
+            <label><input type="radio" name="q4" value="D"> D. print()</label>
+        </div>
+
+        <div class="question">
+            <h3>5. Which operator is used for exponentiation in Python?</h3>
+            <label><input type="radio" name="q5" value="A" required> A. ^</label>
+            <label><input type="radio" name="q5" value="B"> B. **</label>
+            <label><input type="radio" name="q5" value="C"> C. //</label>
+            <label><input type="radio" name="q5" value="D"> D. %%</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

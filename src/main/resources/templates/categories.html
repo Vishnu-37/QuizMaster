@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Categories | QuizMaster</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading h1 {
+            color: #172554;
+            font-size: 32px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card h2 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .category-card a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .category-card a:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 35px;
+            background: #172554;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h2>QuizMaster</h2>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/categories}">Categories</a>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/history}">Quiz History</a>
+
+        <form th:action="@{/logout}" method="post"
+              style="display:inline;">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit">Logout</button>
+
+        </form>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>Choose Your Programming Language</h1>
+
+        <p>
+            Select a programming language and complete
+            all 20 rounds to master your skills.
+        </p>
+
+    </div>
+
+    <div class="category-grid">
+
+        <!-- Java -->
+
+        <div class="category-card">
+
+            <h2>Java Programming</h2>
+
+            <p>
+                Learn Java fundamentals, object-oriented
+                programming, collections, exception handling
+                and advanced concepts.
+            </p>
+
+            <p><strong>20 Rounds | Beginner to Expert</strong></p>
+
+            <a th:href="@{/rounds/java}">
+                Start Quiz
+            </a>
+
+        </div>
+
+        <!-- Python -->
+
+        <div class="category-card">
+
+            <h2>Python Programming</h2>
+
+            <p>
+                Test your knowledge of Python syntax,
+                data structures, functions, OOP and
+                advanced Python concepts.
+            </p>
+
+            <p><strong>20 Rounds | Beginner to Expert</strong></p>
+
+            <a th:href="@{/rounds/python}">
+                Start Quiz
+            </a>
+
+        </div>
+
+        <!-- C -->
+
+        <div class="category-card">
+
+            <h2>C Programming</h2>
+
+            <p>
+                Practice C programming fundamentals,
+                operators, arrays, pointers, functions
+                and memory management.
+            </p>
+
+            <p><strong>20 Rounds | Beginner to Expert</strong></p>
+
+            <a th:href="@{/rounds/c}">
+                Start Quiz
+            </a>
+
+        </div>
+
+        <!-- C++ -->
+
+        <div class="category-card">
+
+            <h2>C++ Programming</h2>
+
+            <p>
+                Explore C++ basics, object-oriented
+                programming, inheritance, polymorphism
+                and advanced programming concepts.
+            </p>
+
+            <p><strong>20 Rounds | Beginner to Expert</strong></p>
+
+            <a th:href="@{/rounds/cpp}">
+                Start Quiz
+            </a>
+
+        </div>
+
+    </div>
+
+    <a th:href="@{/}" class="back-link">
+        Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
